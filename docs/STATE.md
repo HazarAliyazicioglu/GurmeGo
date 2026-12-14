@@ -197,6 +197,22 @@ enjeksiyonu) hâlâ geçerli kabul edildi — zod sürümü 4.6.7'de sabit
 kaldığından yeni bir release notu/fix kontrolü de yapılmadı. Aksiyon yok; rutin tanımı hâlâ
 güncellenmedi (kullanıcı kararı, 2026-10-05 notu geçerliliğini sürdürüyor).
 
+### 2026-12-14 tekrar kontrol
+GitHub API ile doğrulandı: PR #18 ve #24 hâlâ `state: closed`, `merged: false` —
+2026-12-07'den beri değişiklik yok (her ikisinin `updated_at`'i hâlâ 2026-09-29), elle
+dokunulmadı (PR #18 `mergeable_state: dirty`, branch `dependabot/npm_and_yarn/minor-and-patch-e09db72b12`;
+PR #24 `mergeable_state: unknown`, branch `dependabot/npm_and_yarn/zod-4.6.5`). `npm view` ile
+sürümler tekrar kontrol edildi: `@fastify/helmet@13.2.1` (değişmedi), `@fastify/compress@9.4.2`
+(9.3.1'den yeni minor), `@fastify/multipart@10.1.10` (10.1.9'dan yeni patch), `zod@4.6.7`
+(değişmedi). Yeni compress minor'ı ve multipart patch'i de `apps/api/package.json`'daki caret
+range'lerin (sırasıyla `^9.2.0`, `^10.1.2`) kapsamında, working tree zaten temiz kaldı —
+çalışma dizininde değişiklik yapılmadı, checkout/typecheck/test/build çalıştırmaya değmedi (her
+iki PR de kapalı, scheduled prompt'un öngördüğü "upstream'de bloklu açık PR" senaryosu geçerli
+değil — bkz. 2026-10-05 notu). KRİTİK BULGU (zod `.partial()`+`.default()` enjeksiyonu) hâlâ
+geçerli kabul edildi — zod sürümü 4.6.7'de sabit kaldığından yeni bir release notu/fix kontrolü
+de yapılmadı. Aksiyon yok; rutin tanımı hâlâ güncellenmedi (kullanıcı kararı, 2026-10-05 notu
+geçerliliğini sürdürüyor — bu artık 11. ardışık "değişiklik yok" tekrar kontrolü).
+
 ## Yakın kararlar
 - ADR 006 (audit log, consent için kullanılmamalı) · ADR 005 (native mobile).
 
